@@ -37,3 +37,4 @@ OpenStreetMap embed, плюс ссылки на Яндекс.Карты и Googl
 
 Проект — обычное Next.js-приложение, деплоится на [Vercel](https://vercel.com/new)
 без дополнительной настройки.
+# sery_lug
