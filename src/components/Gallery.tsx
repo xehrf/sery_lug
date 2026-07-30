@@ -42,7 +42,7 @@ export default function Gallery() {
               className={`group relative flex aspect-[4/3] w-[72%] shrink-0 snap-center flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-moss/10 bg-gradient-to-br sm:w-[46%] md:w-auto ${tints[i % tints.length]}`}
             >
               {/* Если для элемента указано локальное изображение — показываем его как фон */}
-              {item.image ? (
+              {'image' in item && item.image ? (
                 <img
                   src={item.image}
                   alt={item.caption}
