@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: #faf6ec;
+  --foreground: #2c2519;
+
+  --color-cream: #faf6ec;
+  --color-cream-dark: #f2ead8;
+  --color-ink: #2c2519;
+  --color-moss: #3c5237;
+  --color-moss-dark: #263524;
+  --color-moss-light: #6b8a5f;
+  --color-wheat: #d8a34d;
+  --color-wheat-dark: #b8812e;
+  --color-bark: #6b4a30;
+  --color-ember: #b5502f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-cream: var(--color-cream);
+  --color-cream-dark: var(--color-cream-dark);
+  --color-ink: var(--color-ink);
+  --color-moss: var(--color-moss);
+  --color-moss-dark: var(--color-moss-dark);
+  --color-moss-light: var(--color-moss-light);
+  --color-wheat: var(--color-wheat);
+  --color-wheat-dark: var(--color-wheat-dark);
+  --color-bark: var(--color-bark);
+  --color-ember: var(--color-ember);
+  --font-serif: var(--font-pt-serif);
+  --font-sans: var(--font-pt-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-pt-sans), Arial, Helvetica, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-family: var(--font-pt-serif), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* subtle hand-drawn-ish grain so flat color blocks don't feel sterile */
+.bg-grain {
+  position: relative;
+}
+
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* прячем полосу прокрутки у мобильной карусели, свайп остаётся */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .animate-bounce {
+    animation: none;
+  }
+}
