@@ -61,7 +61,7 @@ export default function Gallery() {
                 <span className="font-serif text-base font-semibold text-moss-dark md:text-lg">
                   {item.caption}
                 </span>
-                {!item.image ? (
+                {!('image' in item && item.image) ? (
                   <span className="absolute bottom-2 right-3 text-[11px] uppercase tracking-wide text-ink/40">
                     фото скоро
                   </span>
