@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import Reveal from "@/components/Reveal";
 import { Icon } from "@/components/icons";
+import Link from "next/link";
 
 const tints = [
   "from-moss/25 to-moss-light/10",
@@ -36,39 +37,46 @@ export default function Gallery() {
       {/* Мобайл: горизонтальная карусель со snap. Десктоп: сетка. */}
       <Reveal delay={100}>
         <div className="no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:mx-auto md:max-w-6xl md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-8 md:pb-0">
-          {site.gallery.items.map((item, i) => (
-            <div
-              key={item.caption}
-              className={`group relative flex aspect-[4/3] w-[72%] shrink-0 snap-center flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-moss/10 bg-gradient-to-br sm:w-[46%] md:w-auto ${tints[i % tints.length]}`}
-            >
-              {/* Если для элемента указано локальное изображение — показываем его как фон */}
-              {'image' in item && item.image ? (
-                <img
-                  src={item.image}
-                  alt={item.caption}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              ) : null}
-
-              {/* Наложение для читаемости текста */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-
-              <div className="relative z-10 flex flex-col items-center justify-center gap-3">
-                <Icon
-                  name={item.icon}
-                  className="h-10 w-10 text-moss-dark/70 transition-transform duration-300 group-hover:scale-110 md:h-12 md:w-12"
-                />
-                <span className="font-serif text-base font-semibold text-moss-dark md:text-lg">
-                  {item.caption}
-                </span>
-                {!('image' in item && item.image) ? (
-                  <span className="absolute bottom-2 right-3 text-[11px] uppercase tracking-wide text-ink/40">
-                    фото скоро
-                  </span>
+          {site.gallery.items.map((item, i) => {
+            const cardContent = (
+              <div
+                className={`group relative flex aspect-[4/3] w-[72%] shrink-0 snap-center flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-moss/10 bg-gradient-to-br sm:w-[46%] md:w-auto ${tints[i % tints.length]}`}
+              >
+                {/* Если для элемента указано локальное изображение — показываем его как фон */}
+                {'image' in item && item.image ? (
+                  <img
+                    src={item.image}
+                    alt={item.caption}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                 ) : null}
+
+                {/* Наложение для читаемости текста */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+
+                <div className="relative z-10 flex flex-col items-center justify-center gap-3">
+                  <Icon
+                    name={item.icon}
+                    className="h-10 w-10 text-moss-dark/70 transition-transform duration-300 group-hover:scale-110 md:h-12 md:w-12"
+                  />
+                  <span className="font-serif text-base font-semibold text-moss-dark md:text-lg">
+                    {item.caption}
+                  </span>
+                  {!('image' in item && item.image) ? (
+                    <span className="absolute bottom-2 right-3 text-[11px] uppercase tracking-wide text-ink/40">
+                      Подробнее
+                    </span>
+                  ) : null}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+
+            return (
+              <Link key={item.caption} href={item.href} className="contents">
+                {cardContent}
+              </Link>
+            );
+          })}
         </div>
       </Reveal>
     </section>
